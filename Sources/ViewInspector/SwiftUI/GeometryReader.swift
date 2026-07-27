@@ -60,8 +60,15 @@ private extension GeometryProxy {
     struct Allocator52 {
         let data: (Allocator48, Int32) = (.init(), 0)
     }
-    
+    struct Allocator68 {
+        let data: (Allocator48, Int64, Int64, Int32) = (.init(), 0, 0, 0)
+    }
+
     init() {
+        if MemoryLayout<GeometryProxy>.size == 68 {
+            self = unsafeBitCast(Allocator68(), to: GeometryProxy.self)
+            return
+        }
         if MemoryLayout<GeometryProxy>.size == 52 {
             self = unsafeBitCast(Allocator52(), to: GeometryProxy.self)
             return
