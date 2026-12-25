@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ViewInspector is a Swift library for unit testing SwiftUI views. It uses Swift reflection to traverse view hierarchies at runtime, providing access to underlying View structs, their state, and enabling programmatic interaction (tap buttons, toggle switches, etc.).
 
+**Design:** `DESIGN.md` covers test views, guide examples and any future sample app.
+
 ## Build & Test Commands
 
 ```bash
