@@ -8,7 +8,7 @@ description: "A SwiftUI testing library. It has no interface of its own."
 
 ViewInspector is a library for unit-testing SwiftUI views. It has no app interface. What people see is the API, the error messages and the guides.
 
-Layout follows Apple's [Human Interface Guidelines: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), as revised on 9 September 2026. Read this file before changing anything people see. If it and Apple's page disagree, Apple's page wins: fix this file in the same change.
+This file takes Apple's [Human Interface Guidelines: Layout](https://developer.apple.com/design/human-interface-guidelines/layout), as revised on 9 September 2026, and settles what it means for a testing library. Read it before changing anything people see. If it and Apple's page disagree, Apple's page wins: fix this file in the same change.
 
 This repository is a fork. Keep this file out of pull requests to the original project.
 
@@ -19,18 +19,18 @@ This repository is a fork. Keep this file out of pull requests to the original p
 - When you add support for a layout API, such as `safeAreaBar`, `ViewThatFits` or `AnyLayout`, add its row to `readiness.md`.
 - Examples in the guides are copied by readers. Write them with text styles, leading and trailing edges, and system containers.
 
-## If this gets a window or a screen
+## Layout in tests and examples
 
-This applies to a sample app or a demo, not to test views.
+| Apple's rule | What it means for a test or a guide |
+|---|---|
+| Size classes | Set them in the environment in the test. Cover compact and regular when a view reads one |
+| Dynamic Type | Set `dynamicTypeSize` and check which branch of `ViewThatFits` or `AnyLayout` is there, not its size |
+| Leading and trailing | Examples say `.leading`, never `.left`. Test right-to-left by setting `layoutDirection` |
+| Safe areas | Inspect the modifier and its edges. ViewInspector doesn't lay views out, so it can't prove where something lands |
+| Glass and scroll edge effects | Test that the modifier is on the control and not on its content |
 
-Follow the Layout page in full. The rules that shape a first version:
+Say that limit wherever a guide shows a layout test: passing means the view asks for the right thing, not that it looks right.
 
-- Start from system structures, such as `NavigationSplitView`, `TabView` or a `Form`.
-- Put the most important thing at the top, on the leading edge.
-- Choose layouts from size classes and available space, never from the device model or orientation.
-- Stay inside the safe areas. Only backgrounds run past them.
-- Use text styles so text follows Dynamic Type, and let rows stack as it grows.
-- Set controls apart from content with Liquid Glass and scroll edge effects, not solid bars.
-- On the Mac, keep controls and critical information away from the bottom of the window.
+## If this gets a sample app
 
-Then replace this section with the real design: colors, type, spacing, components and known gaps.
+One screen: a view on the leading side and its inspected tree on the trailing side, or one above the other in a compact width. Selecting a node marks it in both. Use system controls only, so the sample stays readable as code.
