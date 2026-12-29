@@ -24,7 +24,8 @@ This repository is a fork. Keep this file out of pull requests to the original p
 | Apple's rule | What it means for a test or a guide |
 |---|---|
 | Size classes | Set them in the environment in the test. Cover compact and regular when a view reads one |
-| Dynamic Type | Set `dynamicTypeSize` and check which branch of `ViewThatFits` or `AnyLayout` is there, not its size |
+| Dynamic Type | When a view's own body branches on `dynamicTypeSize`, set it in the environment and check which branch is there |
+| `ViewThatFits` | Check that each candidate exists and that they run from largest to smallest. Inspection returns every candidate, not the one SwiftUI picks, so a test can pass while the wrong one shows. Proving the choice takes a rendering test, such as a snapshot |
 | Leading and trailing | Examples say `.leading`, never `.left`. Test right-to-left by setting `layoutDirection` |
 | Safe areas | Inspect the modifier and its edges. ViewInspector doesn't lay views out, so it can't prove where something lands |
 | Glass and scroll edge effects | Test that the modifier is on the control and not on its content |
